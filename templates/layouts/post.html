@@ -4,6 +4,16 @@ layout: page
 {@io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage page}
 
 <div>
+    <header class="mb-8 pb-6 border-b border-border">
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-3!">{page.title}</h1>
+        {#if page.date??}
+        <p class="flex items-center gap-2 text-sm text-text-muted m-0!">
+            <i class="fa fa-calendar text-brand-red text-xs"></i>
+            {page.date.format(global:ONLY_DATE_FORMAT)}
+        </p>
+        {/if}
+    </header>
+
     {#insert /}
 
     {#insert article-end}
@@ -21,12 +31,23 @@ layout: page
         {/if}
 
         <div class="flex flex-wrap gap-4 text-sm text-text-secondary">
-            {#if page.data.author??}
-            <div class="flex items-center gap-2">
-                <i class="fa fa-user text-brand-red"></i>
-                <strong class="text-text-primary">Author:</strong> {page.data.author}
-            </div>
+        {#if page.data.author??}
+        {#let author = cdi:authors.get(page.data.author)}
+        <div class="flex items-center gap-2">
+          <i class="fa fa-user text-brand-red"></i>
+          <strong class="text-text-primary">Author:</strong>
+          {#if author??}
+            {#if author.profile??}
+              <a href="{author.profile}" target="_blank" class="text-brand-red hover:text-brand-red-light hover:underline">{author.name}</a>
+            {#else}
+              {author.name}
             {/if}
+          {#else}
+            {page.data.author}
+          {/if}
+        </div>
+        {/let}
+        {/if}
 
             <div class="flex items-center gap-2">
                 <i class="fa fa-clock text-brand-red"></i>

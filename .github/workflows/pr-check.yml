@@ -10,7 +10,6 @@ on:
       - 'CODEOWNERS'
       - 'LICENSE'
       - '.all-contributorsrc'
-      - '.github/**'
   pull_request:
     types: [opened, synchronize]
     paths-ignore:
@@ -18,7 +17,6 @@ on:
       - 'CODEOWNERS'
       - 'LICENSE'
       - '.all-contributorsrc'
-      - '.github/**'
     branches:
       - main
 
@@ -36,10 +34,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -52,9 +50,9 @@ jobs:
     name: Native Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21

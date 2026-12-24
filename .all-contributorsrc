@@ -17,7 +17,7 @@
       ]
     },
     {
-      "login": "mcruzdev",
+      "login": "mathecruz",
       "name": "Matheus Cruz",
       "avatar_url": "https://avatars.githubusercontent.com/u/56329339?v=4",
       "profile": "https://matheuscruz.dev",
@@ -76,7 +76,8 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/6233869?v=4",
       "profile": "http://www.igfasouza.com",
       "contributions": [
-        "content"
+        "content",
+        "maintenance"
       ]
     },
     {
@@ -86,6 +87,15 @@
       "profile": "http://blog.omatheusmesmo.dev",
       "contributions": [
         "maintenance"
+      ]
+    },
+    {
+      "login": "cmoulliard",
+      "name": "Charles Moulliard",
+      "avatar_url": "https://avatars.githubusercontent.com/u/463790?v=4",
+      "profile": "https://github.com/cmoulliard",
+      "contributions": [
+        "review"
       ]
     }
   ],
